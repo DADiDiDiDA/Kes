@@ -3,13 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1796862368858,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "D:\\Automate\\Git-Maawork\\Kes\\assets\\resource\\pipeline\\政策审阅.json",
             "savedViewport": {
-                "x": -6677,
-                "y": -1258,
+                "x": -7187,
+                "y": -1187,
                 "zoom": 0.7
             },
             "filename": "政策审阅",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_返回主界面开始_政策审阅": {
@@ -17,6 +21,68 @@
             "position": {
                 "x": 10558,
                 "y": 1788
+            }
+        }
+    },
+    "$__mpe_external_进入方舟城市开始_政策审阅": {
+        "$__mpe_code": {
+            "position": {
+                "x": 9783,
+                "y": 1800
+            }
+        }
+    },
+    "关闭新周期开始动画": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    554,
+                    654,
+                    178,
+                    42
+                ],
+                "expected": [
+                    "关闭"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "选择作战目标-最简单的"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 12269,
+                "y": 2560
+            }
+        }
+    },
+    "周期结束-领取周期奖励": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    729,
+                    487,
+                    96,
+                    37
+                ],
+                "expected": [
+                    "达成奖励"
+                ]
+            }
+        },
+        "next": [
+            "确认周期结束-领取周期奖励"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 10848,
+                "y": 2512
             }
         }
     },
@@ -101,8 +167,8 @@
         "post_delay": 2000,
         "$__mpe_code": {
             "position": {
-                "x": 10879,
-                "y": 1816
+                "x": 10994,
+                "y": 1624
             }
         }
     },
@@ -147,6 +213,78 @@
             "position": {
                 "x": 9822,
                 "y": 1926
+            }
+        }
+    },
+    "开始进入政策室-周期结束": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    236,
+                    641,
+                    831,
+                    43
+                ],
+                "expected": [
+                    "政策"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    -35,
+                    0,
+                    0
+                ]
+            }
+        },
+        "post_delay": 2000,
+        "next": [
+            "等待新周期开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 11613,
+                "y": 2526
+            }
+        }
+    },
+    "开始进入政策室-周期结束-第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    236,
+                    641,
+                    831,
+                    43
+                ],
+                "expected": [
+                    "政策"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    -35,
+                    0,
+                    0
+                ]
+            }
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 12239,
+                "y": 2834
             }
         }
     },
@@ -196,6 +334,14 @@
             }
         }
     },
+    "政策批阅正式结束": {
+        "$__mpe_code": {
+            "position": {
+                "x": 12217,
+                "y": 2409
+            }
+        }
+    },
     "政策批阅结束": {
         "recognition": {
             "type": "OCR",
@@ -213,12 +359,47 @@
         },
         "next": [
             "返回上一级-政策批阅",
-            "周期结束-领取周期奖励"
+            "周期结束-领取周期奖励",
+            "[JumpBack]点击屏幕可关闭-政策审阅"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 10914,
                 "y": 2166
+            }
+        }
+    },
+    "政策批阅结束-第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    702,
+                    641,
+                    93,
+                    51
+                ],
+                "expected": [
+                    "好感度"
+                ]
+            }
+        },
+        "next": [
+            "返回上一级-政策批阅-第二次"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 11558,
+                "y": 2058
+            }
+        }
+    },
+    "新周期设定完成": {
+        "$__mpe_code": {
+            "position": {
+                "x": 14299,
+                "y": 2681
             }
         }
     },
@@ -286,6 +467,32 @@
             }
         }
     },
+    "是不是多点击了什么界面": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1027,
+                    173,
+                    58,
+                    59
+                ],
+                "template": [
+                    "白底叉号.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 10098,
+                "y": 2737
+            }
+        }
+    },
     "看看方舟城市在哪里": {
         "recognition": {
             "type": "OCR",
@@ -309,6 +516,225 @@
             "position": {
                 "x": 9084,
                 "y": 2101
+            }
+        }
+    },
+    "确认周期结束-领取周期奖励": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1151,
+                    635,
+                    78,
+                    53
+                ],
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "开始进入政策室-周期结束",
+            "[JumpBack]确认周期结束-领取周期奖励-第二次"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 11174,
+                "y": 2574
+            }
+        }
+    },
+    "确认周期结束-领取周期奖励-第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1151,
+                    635,
+                    78,
+                    53
+                ],
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 11459,
+                "y": 2865
+            }
+        }
+    },
+    "确认新周期计划": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1063,
+                    642,
+                    168,
+                    58
+                ],
+                "expected": [
+                    "设定完毕"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "自动配置角色"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 13020,
+                "y": 2656
+            }
+        }
+    },
+    "确认配置结束": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1144,
+                    650,
+                    92,
+                    52
+                ],
+                "expected": [
+                    "完成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "确认配置结束-第二次",
+            "新周期设定完成"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 13840,
+                "y": 2723
+            }
+        }
+    },
+    "确认配置结束-第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1144,
+                    650,
+                    92,
+                    52
+                ],
+                "expected": [
+                    "完成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "自动配置角色-第二次"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 14348,
+                "y": 2909
+            }
+        }
+    },
+    "等待新周期开始": {
+        "post_delay": 5000,
+        "next": [
+            "关闭新周期开始动画",
+            "[JumpBack]开始进入政策室-周期结束-第二次"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 11936,
+                "y": 2558
+            }
+        }
+    },
+    "自动配置角色": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    711,
+                    645,
+                    105,
+                    54
+                ],
+                "expected": [
+                    "自动配置"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "确认配置结束",
+            "[JumpBack]自动配置角色-第二次"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 13349,
+                "y": 2751
+            }
+        }
+    },
+    "自动配置角色-第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    711,
+                    645,
+                    105,
+                    54
+                ],
+                "expected": [
+                    "自动配置"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "确认配置结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 14563,
+                "y": 3463
             }
         }
     },
@@ -345,70 +771,23 @@
             }
         }
     },
-    "选择政策图标": {
+    "返回上一级-政策批阅-第二次": {
+        "max_hit": 25,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    751,
-                    300,
-                    341,
-                    72
+                    7,
+                    5,
+                    92,
+                    57
                 ],
-                "expected": [
-                    "政策提案"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "$__mpe_code": {
-            "position": {
-                "x": 10260,
-                "y": 1936
-            }
-        }
-    },
-    "周期结束-领取周期奖励": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    729,
-                    487,
-                    96,
-                    37
+                "template": [
+                    "返回箭头图标.png",
+                    "返回箭头图标黑底.png",
+                    "返回箭头图标黑底政策批阅界面.png"
                 ],
-                "expected": [
-                    "达成奖励"
-                ]
-            }
-        },
-        "next": [
-            "确认周期结束-领取周期奖励"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 10848,
-                "y": 2512
-            }
-        }
-    },
-    "确认周期结束-领取周期奖励": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1151,
-                    635,
-                    78,
-                    53
-                ],
-                "expected": [
-                    "确认"
-                ]
+                "green_mask": true
             }
         },
         "action": {
@@ -416,92 +795,12 @@
         },
         "post_delay": 2000,
         "next": [
-            "开始进入政策室-周期结束",
-            "[JumpBack]确认周期结束-领取周期奖励-第二次"
+            "政策批阅正式结束"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 11174,
-                "y": 2574
-            }
-        }
-    },
-    "开始进入政策室-周期结束": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    236,
-                    641,
-                    831,
-                    43
-                ],
-                "expected": [
-                    "政策"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    0,
-                    -35,
-                    0,
-                    0
-                ]
-            }
-        },
-        "post_delay": 2000,
-        "next": [
-            "等待新周期开始"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 11613,
-                "y": 2526
-            }
-        }
-    },
-    "等待新周期开始": {
-        "post_delay": 5000,
-        "next": [
-            "关闭新周期开始动画",
-            "[JumpBack]开始进入政策室-周期结束-第二次"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 11936,
-                "y": 2558
-            }
-        }
-    },
-    "关闭新周期开始动画": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    554,
-                    654,
-                    178,
-                    42
-                ],
-                "expected": [
-                    "关闭"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "选择作战目标-最简单的"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 12269,
-                "y": 2560
+                "x": 11916,
+                "y": 1962
             }
         }
     },
@@ -542,18 +841,18 @@
             }
         }
     },
-    "确认新周期计划": {
+    "选择政策图标": {
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    1063,
-                    642,
-                    168,
-                    58
+                    751,
+                    300,
+                    341,
+                    72
                 ],
                 "expected": [
-                    "设定完毕"
+                    "政策提案"
                 ]
             }
         },
@@ -561,304 +860,32 @@
             "type": "Click"
         },
         "post_delay": 2000,
-        "next": [
-            "自动配置角色"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 13020,
-                "y": 2656
+                "x": 10260,
+                "y": 1936
             }
         }
     },
-    "自动配置角色": {
+    "点击屏幕可关闭-政策审阅": {
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    711,
-                    645,
-                    105,
-                    54
-                ],
-                "expected": [
-                    "自动配置"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "确认配置结束",
-            "[JumpBack]自动配置角色-第二次"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 13349,
-                "y": 2751
-            }
-        }
-    },
-    "确认配置结束": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1144,
-                    650,
-                    92,
+                    542,
+                    649,
+                    193,
                     52
                 ],
                 "expected": [
-                    "完成"
+                    "点击屏幕可"
                 ]
             }
         },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "确认配置结束-第二次",
-            "新周期设定完成"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 13748,
-                "y": 2813
-            }
-        }
-    },
-    "确认周期结束-领取周期奖励-第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1151,
-                    635,
-                    78,
-                    53
-                ],
-                "expected": [
-                    "确认"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "$__mpe_code": {
-            "position": {
-                "x": 11459,
-                "y": 2865
-            }
-        }
-    },
-    "开始进入政策室-周期结束-第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    236,
-                    641,
-                    831,
-                    43
-                ],
-                "expected": [
-                    "政策"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    0,
-                    -35,
-                    0,
-                    0
-                ]
-            }
-        },
-        "post_delay": 2000,
-        "$__mpe_code": {
-            "position": {
-                "x": 12239,
-                "y": 2834
-            }
-        }
-    },
-    "新周期设定完成": {
-        "$__mpe_code": {
-            "position": {
-                "x": 14120,
-                "y": 2850
-            }
-        }
-    },
-    "确认配置结束-第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1144,
-                    650,
-                    92,
-                    52
-                ],
-                "expected": [
-                    "完成"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "自动配置角色-第二次"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 13673,
-                "y": 3107
-            }
-        }
-    },
-    "自动配置角色-第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    711,
-                    645,
-                    105,
-                    54
-                ],
-                "expected": [
-                    "自动配置"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "确认配置结束"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 14009,
-                "y": 3115
-            }
-        }
-    },
-    "政策批阅结束-第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    702,
-                    641,
-                    93,
-                    51
-                ],
-                "expected": [
-                    "好感度"
-                ]
-            }
-        },
-        "next": [
-            "返回上一级-政策批阅-第二次"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 11558,
-                "y": 2058
-            }
-        }
-    },
-    "返回上一级-政策批阅-第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    7,
-                    5,
-                    92,
-                    57
-                ],
-                "template": [
-                    "返回箭头图标.png",
-                    "返回箭头图标黑底.png",
-                    "返回箭头图标黑底政策批阅界面.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "政策批阅正式结束"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 11916,
-                "y": 1962
-            }
-        }
-    },
-    "政策批阅正式结束": {
-        "$__mpe_code": {
-            "position": {
-                "x": 12217,
-                "y": 2409
-            }
-        }
-    },
-    "$__mpe_external_进入方舟城市开始_政策审阅": {
-        "$__mpe_code": {
-            "position": {
-                "x": 9783,
-                "y": 1800
-            }
-        }
-    },
-    "是不是多点击了什么界面": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1027,
-                    173,
-                    58,
-                    59
-                ],
-                "template": [
-                    "白底叉号.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "$__mpe_code": {
-            "position": {
-                "x": 10098,
-                "y": 2737
+                "x": 11385,
+                "y": 1822
             }
         }
     }
