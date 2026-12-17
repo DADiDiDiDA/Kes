@@ -73,7 +73,7 @@
             "name": "📋 领取日常奖励",
             "entry": "领取日常奖励开始",
             "default_check": true,
-            "description": "领取日常任务奖励",
+            "description": "领取日常任务奖励和每周积分奖励",
             "label": "📋 领取日常奖励",
             "doc": "自动完成「📋 领取日常奖励」。"
         },
