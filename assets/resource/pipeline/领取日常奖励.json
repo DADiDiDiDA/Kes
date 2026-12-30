@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1797504742947,
+            "lastSyncTime": 1798446944205,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Automate\\Git-Maawork\\Kes\\assets\\resource\\pipeline\\领取日常奖励.json",
             "savedViewport": {
-                "x": -4861,
-                "y": -540,
-                "zoom": 0.4
+                "x": -8482,
+                "y": -1128,
+                "zoom": 0.66
             },
             "filename": "领取日常奖励",
             "version": "v2.1.1"
@@ -30,6 +30,97 @@
             ]
         }
     },
+    "奖励领取结束": {
+        "next": [
+            "返回主界面开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 14321,
+                "y": 2049
+            }
+        }
+    },
+    "尝试领取每周任务": {
+        "next": [
+            "进入日常界面-每周奖励"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 11708,
+                "y": 2119
+            }
+        }
+    },
+    "尝试领取每周任务积分": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    371,
+                    592,
+                    224,
+                    67
+                ],
+                "expected": [
+                    "达成目标"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "尝试领取每周进度奖励"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 13408,
+                "y": 1946
+            }
+        }
+    },
+    "尝试领取每周进度奖励": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    331,
+                    208,
+                    890,
+                    70
+                ],
+                "template": [
+                    "每周任务奖励进度.png"
+                ],
+                "green_mask": true,
+                "order_by": "Vertical",
+                "index": -1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    -75,
+                    0,
+                    0
+                ]
+            }
+        },
+        "post_delay": 2000,
+        "next": [
+            "奖励领取结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 13778,
+                "y": 1828
+            }
+        }
+    },
     "开始领取每日奖励-日常奖励": {
         "recognition": {
             "type": "OCR",
@@ -41,7 +132,8 @@
                     52
                 ],
                 "expected": [
-                    "全部领"
+                    "全部领",
+                    "领取"
                 ]
             }
         },
@@ -57,6 +149,55 @@
             "position": {
                 "x": 11355,
                 "y": 1836
+            }
+        }
+    },
+    "是否位于每周任务界面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    117,
+                    50,
+                    149,
+                    62
+                ],
+                "expected": [
+                    "每周任务"
+                ]
+            }
+        },
+        "next": [
+            "尝试领取每周任务积分",
+            "未发现可领取每周任务"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 12880,
+                "y": 1998
+            }
+        }
+    },
+    "未发现可领取每周任务": {
+        "next": [
+            "奖励领取结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 13347,
+                "y": 2373
+            }
+        }
+    },
+    "返回主界面一次-日常奖励": {
+        "max_hit": 1,
+        "next": [
+            "返回主界面开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 11752,
+                "y": 1779
             }
         }
     },
@@ -176,71 +317,6 @@
             }
         }
     },
-    "领取日常奖励开始": {
-        "next": [
-            "进入日常界面-日常奖励"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 10367,
-                "y": 2085
-            }
-        }
-    },
-    "返回主界面一次-日常奖励": {
-        "max_hit": 1,
-        "next": [
-            "返回主界面开始"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 11752,
-                "y": 1779
-            }
-        }
-    },
-    "尝试领取每周任务": {
-        "next": [
-            "进入日常界面-每周奖励"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 11708,
-                "y": 2119
-            }
-        }
-    },
-    "进入每周任务界面-每周奖励": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    10,
-                    27,
-                    108,
-                    451
-                ],
-                "template": [
-                    "每周任务图标2.png",
-                    "每周任务图标1.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "是否位于每周任务界面",
-            "[JumpBack]进入每周任务界面-每周奖励_第二次"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 12494,
-                "y": 2050
-            }
-        }
-    },
     "进入日常界面-每周奖励": {
         "recognition": {
             "type": "OCR",
@@ -298,36 +374,39 @@
             }
         }
     },
-    "尝试领取每周任务积分": {
+    "进入每周任务界面-每周奖励": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    371,
-                    592,
-                    224,
-                    67
+                    10,
+                    27,
+                    108,
+                    451
                 ],
-                "expected": [
-                    "达成目标"
+                "template": [
+                    "每周任务图标2.png",
+                    "每周任务图标1.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
+        "post_delay": 2000,
         "next": [
-            "尝试领取每周进度奖励"
+            "是否位于每周任务界面",
+            "[JumpBack]进入每周任务界面-每周奖励_第二次"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 13408,
-                "y": 1946
+                "x": 12494,
+                "y": 2050
             }
-        },
-        "post_delay": 2000
+        }
     },
     "进入每周任务界面-每周奖励_第二次": {
+        "max_hit": 25,
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -352,94 +431,16 @@
                 "x": 12829,
                 "y": 2367
             }
-        },
-        "max_hit": 25
-    },
-    "尝试领取每周进度奖励": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    331,
-                    208,
-                    890,
-                    70
-                ],
-                "template": [
-                    "每周任务奖励进度.png"
-                ],
-                "green_mask": true,
-                "order_by": "Vertical",
-                "index": -1
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    0,
-                    -75,
-                    0,
-                    0
-                ]
-            }
-        },
-        "next": [
-            "奖励领取结束"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 13778,
-                "y": 1828
-            }
-        },
-        "post_delay": 2000
-    },
-    "奖励领取结束": {
-        "next": [
-            "返回主界面开始"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 14321,
-                "y": 2049
-            }
         }
     },
-    "是否位于每周任务界面": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    117,
-                    50,
-                    149,
-                    62
-                ],
-                "expected": [
-                    "每周任务"
-                ]
-            }
-        },
+    "领取日常奖励开始": {
         "next": [
-            "尝试领取每周任务积分",
-            "未发现可领取每周任务"
+            "进入日常界面-日常奖励"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 12880,
-                "y": 1998
-            }
-        }
-    },
-    "未发现可领取每周任务": {
-        "next": [
-            "奖励领取结束"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 13347,
-                "y": 2373
+                "x": 10367,
+                "y": 2085
             }
         }
     }
