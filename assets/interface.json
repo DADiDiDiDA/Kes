@@ -2,16 +2,18 @@
     "interface_version": 2,
     "name": "Kes",
     "label": "卡厄思梦境",
-    "description": "卡厄思梦境自动化脚本 - 只可以完成每日任务",
+    "description": "《卡厄思梦境》自动化脚本：基于 MaaFramework，覆盖日常任务、邮件、补给与体力刷取",
     "contact": "",
     "license": "MIT",
-    "welcome": "",
+    "welcome": "欢迎使用《卡厄思梦境》自动化脚本！默认已勾选全部日常任务；刷体力前请在选项中选好关卡类型与具体关卡，并确保已登录到游戏主界面。",
     "version": "1.2.4",
     "controller": [
         {
             "name": "安卓端",
             "type": "Adb",
-            "display_short_side": 720
+            "display_short_side": 720,
+            "label": "安卓端（ADB）",
+            "description": "通过 ADB 连接安卓模拟器或真机，推荐 MuMu 模拟器（分辨率 1920 × 1080）"
         }
     ],
     "resource": [
@@ -27,7 +29,7 @@
             "name": "🎮 进入游戏",
             "entry": "启动游戏开始",
             "default_check": true,
-            "description": "进入游戏",
+            "description": "启动并进入游戏主界面，可在选项中跳过启动",
             "option": [
                 "是否需要启动游戏"
             ],
@@ -38,7 +40,7 @@
             "name": "📧 邮件奖励领取",
             "entry": "领取邮件开始",
             "default_check": true,
-            "description": "领取邮箱内所有奖励",
+            "description": "一键领取邮箱内的全部奖励",
             "label": "📧 邮件奖励领取",
             "doc": "自动完成「📧 邮件奖励领取」。"
         },
@@ -46,7 +48,7 @@
             "name": "☕喝咖啡",
             "entry": "喝咖啡开始",
             "default_check": true,
-            "description": "喝杯咖啡吧~~",
+            "description": "完成每日的咖啡互动",
             "label": "☕喝咖啡",
             "doc": "自动完成「☕喝咖啡」。"
         },
@@ -57,7 +59,7 @@
             "option": [
                 "选择刷什么类型关卡"
             ],
-            "description": "选择要刷取的关卡类型及具体关卡",
+            "description": "按选项选择关卡类型与具体关卡并刷取体力",
             "label": "⚔️ 刷体力",
             "doc": "自动完成「⚔️ 刷体力」。"
         },
@@ -65,7 +67,7 @@
             "name": "📜 政策审阅",
             "entry": "政策审阅开始",
             "default_check": true,
-            "description": "自动完成政策审阅并领取周期奖励",
+            "description": "完成政策审阅并领取周期奖励",
             "label": "📜 政策审阅",
             "doc": "自动完成「📜 政策审阅」。"
         },
@@ -73,7 +75,7 @@
             "name": "📋 领取日常奖励",
             "entry": "领取日常奖励开始",
             "default_check": true,
-            "description": "领取日常任务奖励和每周积分奖励",
+            "description": "领取日常任务奖励与每周积分奖励",
             "label": "📋 领取日常奖励",
             "doc": "自动完成「📋 领取日常奖励」。"
         },
@@ -90,13 +92,13 @@
         "是否需要启动游戏": {
             "type": "select",
             "label": "是否需要启动游戏",
-            "description": "选择是否自动启动游戏客户端",
+            "description": "选择「进入游戏」任务是否由脚本启动游戏客户端，默认启动游戏",
             "default_case": "启动游戏",
             "cases": [
                 {
                     "name": "启动游戏",
                     "label": "🚀 启动游戏",
-                    "description": "自动启动游戏",
+                    "description": "自动启动游戏客户端",
                     "pipeline_override": {
                         "启动游戏开始": {
                             "next": [
@@ -108,7 +110,7 @@
                 {
                     "name": "跳过启动",
                     "label": "⏭️ 跳过启动",
-                    "description": "不启动游戏，直接开始后续任务（适用于模拟器已启动游戏）",
+                    "description": "不启动游戏，直接执行后续任务（适用于已用模拟器启动游戏）",
                     "pipeline_override": {
                         "启动游戏开始": {
                             "next": [
@@ -122,13 +124,13 @@
         "选择刷什么类型关卡": {
             "type": "select",
             "label": "选择刷什么类型关卡",
-            "description": "选择要刷取的关卡类型",
+            "description": "选择「刷体力」要刷取的关卡类型，选中后会出现对应的具体关卡选项，默认成长",
             "default_case": "成长",
             "cases": [
                 {
                     "name": "成长",
                     "label": "🌱 成长",
-                    "description": "单元币/主战员/辅战员升级材料",
+                    "description": "刷取成长材料关卡（单元币 / 主战员 / 辅战员升级材料）",
                     "option": [
                         "选择成长关卡"
                     ],
@@ -143,7 +145,7 @@
                 {
                     "name": "主战员",
                     "label": "⚔️ 主战员",
-                    "description": "主战员晋级材料",
+                    "description": "刷取主战员晋级材料",
                     "option": [
                         "选择主战员关卡"
                     ],
@@ -158,7 +160,7 @@
                 {
                     "name": "副战员",
                     "label": "🛡️ 副战员",
-                    "description": "副战员晋级材料",
+                    "description": "刷取副战员晋级材料",
                     "option": [
                         "选择副战员关卡"
                     ],
@@ -173,7 +175,7 @@
                 {
                     "name": "潜能",
                     "label": "💎 潜能",
-                    "description": "潜能材料",
+                    "description": "刷取潜能材料",
                     "option": [
                         "选择潜能关卡"
                     ],
@@ -188,7 +190,7 @@
                 {
                     "name": "记忆碎片",
                     "label": "📿 记忆碎片",
-                    "description": "记忆碎片材料",
+                    "description": "刷取记忆碎片材料",
                     "option": [
                         "选择记忆碎片关卡"
                     ],
@@ -205,7 +207,7 @@
         "选择成长关卡": {
             "type": "select",
             "label": "选择成长关卡",
-            "description": "选择要刷取的成长关卡",
+            "description": "选择要刷取的成长关卡，默认单元币",
             "default_case": "单元币",
             "cases": [
                 {
@@ -252,7 +254,7 @@
         "选择主战员关卡": {
             "type": "select",
             "label": "选择主战员关卡",
-            "description": "选择要刷取的主战员晋级材料关卡",
+            "description": "选择要刷取的主战员晋级材料关卡（按职业），默认前锋",
             "default_case": "前锋",
             "cases": [
                 {
@@ -338,7 +340,7 @@
         "选择副战员关卡": {
             "type": "select",
             "label": "选择副战员关卡",
-            "description": "选择要刷取的副战员晋级材料关卡",
+            "description": "选择要刷取的副战员晋级材料关卡（按职业），默认前锋",
             "default_case": "前锋",
             "cases": [
                 {
@@ -424,7 +426,7 @@
         "选择潜能关卡": {
             "type": "select",
             "label": "选择潜能关卡",
-            "description": "选择要刷取的潜能材料关卡",
+            "description": "选择要刷取的潜能材料关卡（按属性），默认热情",
             "default_case": "热情",
             "cases": [
                 {
@@ -497,7 +499,7 @@
         "选择记忆碎片关卡": {
             "type": "select",
             "label": "选择记忆碎片关卡",
-            "description": "选择要刷取的记忆碎片关卡",
+            "description": "选择要刷取的记忆碎片关卡，默认进化与荆棘",
             "default_case": "进化与荆棘",
             "cases": [
                 {
